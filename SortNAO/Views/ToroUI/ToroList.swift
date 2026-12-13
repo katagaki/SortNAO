@@ -21,7 +21,7 @@ struct ToroList<Content: View>: View {
             .padding(.vertical, 20.0)
             .frame(maxWidth: .infinity)
         }
-        .scrollBounceBehavior(.always)
+        .scrollBounceBehavior(.basedOnSize)
         .scrollIndicators(.never)
         .scrollDismissesKeyboard(.immediately)
         .frame(maxWidth: .infinity, maxHeight: .infinity)

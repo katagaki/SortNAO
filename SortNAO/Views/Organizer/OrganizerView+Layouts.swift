@@ -26,6 +26,7 @@ extension OrganizerView {
                 organizerList(for: resolvedCollection)
                     .bottomAccessoryBar { actionBarButtons }
                     .navigationTitle(collectionTitle(resolvedCollection))
+                    .navigationBarTitleDisplayMode(.inline)
                     .navigationEnabled(namespace: namespace, retryAction: retryFailed)
                     .toolbar {
                         commonToolbar

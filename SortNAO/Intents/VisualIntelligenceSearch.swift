@@ -5,7 +5,7 @@
 //  Created by Claude on 2026/02/26.
 //
 
-#if !targetEnvironment(macCatalyst)
+#if !targetEnvironment(macCatalyst) && canImport(VisualIntelligence)
 
 import AppIntents
 import CoreImage

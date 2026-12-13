@@ -11,8 +11,8 @@ struct BottomAccessoryBar<Buttons: View>: ViewModifier {
     @ViewBuilder var buttons: Buttons
 
     var bar: some View {
-        ToroGlassContainer(spacing: 20.0) {
-            HStack(alignment: .top, spacing: 16.0) {
+        ToroGlassContainer(spacing: 16.0) {
+            HStack(alignment: .top, spacing: 12.0) {
                 buttons
             }
         }
@@ -30,24 +30,6 @@ struct BottomAccessoryBar<Buttons: View>: ViewModifier {
                 .scrollEdgeEffectStyle(.soft, for: .bottom)
         } else {
             content
-            #if !targetEnvironment(macCatalyst)
-                .safeAreaInset(edge: .bottom, spacing: 0.0) {
-                    BlurGradient()
-                        .background(
-                            .linearGradient(
-                                stops: [
-                                    .init(color: .clear, location: 0.0),
-                                    .init(color: Color(uiColor: .systemBackground).opacity(0.0), location: 0.6),
-                                    .init(color: Color(uiColor: .systemBackground), location: 1.0)
-                                ],
-                                startPoint: .top,
-                                endPoint: .bottom)
-                        )
-                        .frame(maxWidth: .infinity, minHeight: 180.0, maxHeight: 180.0)
-                        .allowsHitTesting(false)
-                }
-                .ignoresSafeArea(.all, edges: .bottom)
-            #endif
                 .safeAreaInset(edge: .bottom, spacing: 0.0) {
                     bar
                 }
