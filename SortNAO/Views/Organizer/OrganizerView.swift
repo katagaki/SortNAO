@@ -9,7 +9,6 @@ import Komponents
 import PhotosUI
 import SwiftUI
 
-// swiftlint:disable type_body_length
 struct OrganizerView: View {
     @Environment(SauceNAO.self) var nao
     @AppStorage(wrappedValue: true, kSLoadsSubfolders) var organizerLoadsSubfolders: Bool
@@ -318,4 +317,3 @@ struct OrganizerView: View {
         }
     }
 }
-// swiftlint:enable type_body_length

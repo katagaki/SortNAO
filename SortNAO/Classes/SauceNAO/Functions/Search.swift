@@ -9,7 +9,6 @@ import Foundation
 import SwiftUI
 
 extension SauceNAO {
-    // swiftlint:disable large_tuple
     @MainActor
     public func searchAll(
         in sources: [Source] = [.danbooru, .gelbooru],
@@ -58,7 +57,6 @@ extension SauceNAO {
             }
         }
     }
-    // swiftlint:enable large_tuple
 
     @MainActor
     public func search(in sources: [Source], _ imageURL: URL) async throws -> Response {
@@ -105,7 +103,6 @@ extension SauceNAO {
         request.httpMethod = "POST"
         request.setValue("multipart/form-data; boundary=\(requestBoundary)", forHTTPHeaderField: "Content-Type")
 
-        // swiftlint:disable non_optional_string_data_conversion line_length
         var body: Data = Data()
         body.append("--\(requestBoundary)\r\n".data(using: .utf8)!)
         body.append("Content-Disposition: form-data; name=\"file\"; filename=\"image.\(fileExtension)\"\r\n".data(using: .utf8)!)
@@ -114,7 +111,6 @@ extension SauceNAO {
         body.append(imageData)
         body.append("\r\n".data(using: .utf8)!)
         body.append("--\(requestBoundary)--\r\n".data(using: .utf8)!)
-        // swiftlint:enable non_optional_string_data_conversion line_length
 
         request.httpBody = body
 
