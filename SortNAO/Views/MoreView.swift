@@ -68,6 +68,7 @@ struct MoreView: View {
                 }
                 Button("API.Key.Reset", role: .destructive, action: resetAPIKey)
                 Button("Shared.ClearWebData", role: .destructive, action: clearWebData)
+                Button("API.Cache.Clear", role: .destructive, action: clearSearchCache)
             } header: {
                 ListSectionHeader(text: "More.Sections.Advanced")
             } footer: {
@@ -84,6 +85,12 @@ struct MoreView: View {
 
     func resetAPIKey() {
         nao.resetAPIKey()
+    }
+
+    func clearSearchCache() {
+        Task {
+            await SearchCache.shared.clear()
+        }
     }
 
     func clearWebData() {

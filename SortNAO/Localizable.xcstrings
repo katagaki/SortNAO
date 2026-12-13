@@ -322,6 +322,22 @@
         }
       }
     },
+    "API.Cache.Clear" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clear Search Cache"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "検索キャッシュを除去"
+          }
+        }
+      }
+    },
     "API.Delay.%lld" : {
       "localizations" : {
         "en" : {
