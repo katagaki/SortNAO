@@ -236,66 +236,75 @@ struct SauceVisualSearchQuery: IntentValueQuery {
             return [entity]
         }
 
-        var request = URLRequest(url: url)
-        request.httpMethod = "POST"
-        request.setValue(
-            "multipart/form-data; boundary=\(boundary)",
-            forHTTPHeaderField: "Content-Type"
-        )
-
-        // swiftlint:disable non_optional_string_data_conversion
-        var body = Data()
-        body.append("--\(boundary)\r\n".data(using: .utf8)!)
-        body.append("Content-Disposition: form-data; name=\"file\"; filename=\"image.jpg\"\r\n".data(using: .utf8)!)
-        body.append("Content-Type: image/jpeg\r\n".data(using: .utf8)!)
-        body.append("\r\n".data(using: .utf8)!)
-        body.append(jpegData)
-        body.append("\r\n".data(using: .utf8)!)
-        body.append("--\(boundary)--\r\n".data(using: .utf8)!)
-        // swiftlint:enable non_optional_string_data_conversion
-
-        request.httpBody = body
-
-        guard let (data, httpResponse) = try? await URLSession.shared.data(for: request) else {
-            let entity = SauceEntity(
-                id: "error-network",
-                similarity: "0",
-                sourceName: NSLocalizedString("VisualIntelligence.Error", comment: ""),
-                thumbnailData: renderErrorThumbnail(
-                    systemName: "wifi.exclamationmark",
-                    message: NSLocalizedString("VisualIntelligence.Error.SearchFailed", comment: "")
-                )
+        let cacheKey = SearchCache.key(for: jpegData, parameters: ["numres=5"])
+        let response: SauceResponse
+        if let cachedData = await SearchCache.shared.data(for: cacheKey),
+           let cachedResponse = try? JSONDecoder().decode(SauceResponse.self, from: cachedData) {
+            response = cachedResponse
+        } else {
+            var request = URLRequest(url: url)
+            request.httpMethod = "POST"
+            request.setValue(
+                "multipart/form-data; boundary=\(boundary)",
+                forHTTPHeaderField: "Content-Type"
             )
-            await SauceEntityCache.shared.store([entity])
-            return [entity]
-        }
 
-        if let statusCode = (httpResponse as? HTTPURLResponse)?.statusCode, statusCode == 429 {
-            let entity = SauceEntity(
-                id: "error-rate-limited",
-                similarity: "0",
-                sourceName: NSLocalizedString("VisualIntelligence.Error", comment: ""),
-                thumbnailData: renderErrorThumbnail(
-                    systemName: "hourglass",
-                    message: NSLocalizedString("VisualIntelligence.Error.RateLimited", comment: "")
-                )
-            )
-            await SauceEntityCache.shared.store([entity])
-            return [entity]
-        }
+            // swiftlint:disable non_optional_string_data_conversion
+            var body = Data()
+            body.append("--\(boundary)\r\n".data(using: .utf8)!)
+            body.append("Content-Disposition: form-data; name=\"file\"; filename=\"image.jpg\"\r\n".data(using: .utf8)!)
+            body.append("Content-Type: image/jpeg\r\n".data(using: .utf8)!)
+            body.append("\r\n".data(using: .utf8)!)
+            body.append(jpegData)
+            body.append("\r\n".data(using: .utf8)!)
+            body.append("--\(boundary)--\r\n".data(using: .utf8)!)
+            // swiftlint:enable non_optional_string_data_conversion
 
-        guard let response = try? JSONDecoder().decode(SauceResponse.self, from: data) else {
-            let entity = SauceEntity(
-                id: "error-decode",
-                similarity: "0",
-                sourceName: NSLocalizedString("VisualIntelligence.Error", comment: ""),
-                thumbnailData: renderErrorThumbnail(
-                    systemName: "exclamationmark.triangle",
-                    message: NSLocalizedString("VisualIntelligence.Error.SearchFailed", comment: "")
+            request.httpBody = body
+
+            guard let (data, httpResponse) = try? await URLSession.shared.data(for: request) else {
+                let entity = SauceEntity(
+                    id: "error-network",
+                    similarity: "0",
+                    sourceName: NSLocalizedString("VisualIntelligence.Error", comment: ""),
+                    thumbnailData: renderErrorThumbnail(
+                        systemName: "wifi.exclamationmark",
+                        message: NSLocalizedString("VisualIntelligence.Error.SearchFailed", comment: "")
+                    )
                 )
-            )
-            await SauceEntityCache.shared.store([entity])
-            return [entity]
+                await SauceEntityCache.shared.store([entity])
+                return [entity]
+            }
+
+            if let statusCode = (httpResponse as? HTTPURLResponse)?.statusCode, statusCode == 429 {
+                let entity = SauceEntity(
+                    id: "error-rate-limited",
+                    similarity: "0",
+                    sourceName: NSLocalizedString("VisualIntelligence.Error", comment: ""),
+                    thumbnailData: renderErrorThumbnail(
+                        systemName: "hourglass",
+                        message: NSLocalizedString("VisualIntelligence.Error.RateLimited", comment: "")
+                    )
+                )
+                await SauceEntityCache.shared.store([entity])
+                return [entity]
+            }
+
+            guard let decodedResponse = try? JSONDecoder().decode(SauceResponse.self, from: data) else {
+                let entity = SauceEntity(
+                    id: "error-decode",
+                    similarity: "0",
+                    sourceName: NSLocalizedString("VisualIntelligence.Error", comment: ""),
+                    thumbnailData: renderErrorThumbnail(
+                        systemName: "exclamationmark.triangle",
+                        message: NSLocalizedString("VisualIntelligence.Error.SearchFailed", comment: "")
+                    )
+                )
+                await SauceEntityCache.shared.store([entity])
+                return [entity]
+            }
+            await SearchCache.shared.store(data, for: cacheKey)
+            response = decodedResponse
         }
 
         let sortedResults = response.results.sorted {

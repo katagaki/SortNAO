@@ -24,6 +24,9 @@ struct SortNAOApp: App {
                           let sauceURL = URL(string: sauceURLString) else { return }
                     UIApplication.shared.open(sauceURL)
                 }
+                .task {
+                    await SearchCache.shared.removeExpired()
+                }
         }
     }
 }

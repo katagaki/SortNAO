@@ -71,8 +71,16 @@ struct SearchSauceIntent: AppIntent {
 
         request.httpBody = body
 
-        let (data, _) = try await URLSession.shared.data(for: request)
-        let response = try JSONDecoder().decode(SauceResponse.self, from: data)
+        let cacheKey = SearchCache.key(for: jpegData, parameters: ["numres=3"])
+        let response: SauceResponse
+        if let cachedData = await SearchCache.shared.data(for: cacheKey),
+           let cachedResponse = try? JSONDecoder().decode(SauceResponse.self, from: cachedData) {
+            response = cachedResponse
+        } else {
+            let (data, _) = try await URLSession.shared.data(for: request)
+            response = try JSONDecoder().decode(SauceResponse.self, from: data)
+            await SearchCache.shared.store(data, for: cacheKey)
+        }
 
         let sortedResults = response.results.sorted {
             (Double($0.header.similarity) ?? 0) > (Double($1.header.similarity) ?? 0)

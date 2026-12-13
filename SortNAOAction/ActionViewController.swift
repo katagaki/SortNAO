@@ -321,8 +321,16 @@ class ActionViewModel {
 
         request.httpBody = body
 
+        let cacheKey = SearchCache.key(for: imageData, parameters: ["numres=5"])
+        if let cachedData = await SearchCache.shared.data(for: cacheKey),
+           let cachedResponse = try? JSONDecoder().decode(ActionSearchResponse.self, from: cachedData) {
+            return cachedResponse
+        }
+
         let (responseData, _) = try await URLSession.shared.data(for: request)
-        return try JSONDecoder().decode(ActionSearchResponse.self, from: responseData)
+        let response = try JSONDecoder().decode(ActionSearchResponse.self, from: responseData)
+        await SearchCache.shared.store(responseData, for: cacheKey)
+        return response
     }
 
     enum SearchError: Error {

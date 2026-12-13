@@ -95,6 +95,12 @@ extension SauceNAO {
             throw APIError.invalidURL(message: components.path)
         }
 
+        let cacheKey = SearchCache.key(for: imageData, parameters: sources.map { "dbs=\($0.rawValue)" } + ["numres=3"])
+        if let cachedData = await SearchCache.shared.data(for: cacheKey),
+           let cachedResponse = try? JSONDecoder().decode(Response.self, from: cachedData) {
+            return cachedResponse
+        }
+
         var request = URLRequest(url: url)
         request.httpMethod = "POST"
         request.setValue("multipart/form-data; boundary=\(requestBoundary)", forHTTPHeaderField: "Content-Type")
@@ -114,6 +120,7 @@ extension SauceNAO {
 
         let (data, _) = try await URLSession.shared.data(for: request)
         let results = try JSONDecoder().decode(Response.self, from: data)
+        await SearchCache.shared.store(data, for: cacheKey)
 
         return results
     }

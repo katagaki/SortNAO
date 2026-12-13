@@ -62,6 +62,7 @@
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Localizable.xcstrings,
+				"Classes/Search Cache.swift",
 			);
 			target = AA00000000000000000000B1 /* Search with SortNAO */;
 		};
