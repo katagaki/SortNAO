@@ -28,13 +28,15 @@ extension SauceNAO {
             }
             for url in urls {
                 guard let result = self.succeeded[url] else { continue }
+                let category = self.category(of: url)
                 var newFileName = url.lastPathComponent
                 if includeCharacterNames,
-                   let characters = result.data.characters {
+                   let characters = category.map({ $0.characters.joined(separator: ", ") }) ?? result.data.characters,
+                   !characters.isEmpty {
                     newFileName = "\(characters) - \(newFileName)"
                 }
                 if includeMaterialName,
-                   let material = result.data.material {
+                   let material = category.map({ $0.material }) ?? result.data.material {
                     newFileName = "\(material) - \(newFileName)"
                 }
                 let newURL = url

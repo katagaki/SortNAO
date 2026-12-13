@@ -8,33 +8,32 @@
 import SwiftUI
 
 struct ToroThumbButton: View {
-    @State var imageName: String
-    @State var accentColor: Color?
+    var imageName: String
+    var accentColor: Color?
     var label: LocalizedStringKey?
-    @State var action: (() -> Void)
+    var action: (() -> Void)
+
+    @ScaledMetric(relativeTo: .title2) var diameter: CGFloat = 60.0
 
     var body: some View {
         Button(action: action) {
-            VStack(spacing: 8.0) {
-                ZStack(alignment: .center) {
-                    Circle()
-                        .fill(accentColor == nil ? .accent : accentColor!)
-                        .frame(width: 72.0, height: 72.0)
-                    Image(systemName: imageName)
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: 32.0, height: 32.0)
-                        .foregroundStyle(.white)
-                }
+            VStack(spacing: 6.0) {
+                Image(systemName: imageName)
+                    .font(.title2.weight(.semibold))
+                    .symbolRenderingMode(.monochrome)
+                    .foregroundStyle(.white)
+                    .frame(width: diameter, height: diameter)
+                    .toroGlass(in: .circle, tint: accentColor ?? .accent, interactive: true)
                 if let label {
                     Text(label)
-                        .font(.caption)
-                        .bold()
+                        .font(.caption.weight(.semibold))
                         .foregroundStyle(.primary)
+                        .lineLimit(1)
+                        .fixedSize()
                 }
             }
+            .contentShape(.rect)
         }
         .buttonStyle(.plain)
-        .buttonBorderShape(.circle)
     }
 }

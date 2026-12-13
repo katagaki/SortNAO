@@ -13,12 +13,17 @@ import UIKit
 
 extension SauceNAO {
     @MainActor
-    public func add(pickerResults: [PHPickerResult]) async {
+    public func add(
+        pickerResults: [PHPickerResult],
+        progress: (@MainActor (Int, Int) -> Void)? = nil
+    ) async {
         let tempDirectory = FileManager.default.temporaryDirectory
             .appendingPathComponent("SortNAO", isDirectory: true)
         try? FileManager.default.createDirectory(at: tempDirectory, withIntermediateDirectories: true)
 
-        for result in pickerResults {
+        progress?(0, pickerResults.count)
+        for (index, result) in pickerResults.enumerated() {
+            defer { progress?(index + 1, pickerResults.count) }
             let itemProvider = result.itemProvider
 
             if let assetIdentifier = result.assetIdentifier {
