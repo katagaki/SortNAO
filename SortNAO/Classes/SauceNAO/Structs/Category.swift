@@ -87,6 +87,13 @@ extension SauceNAO {
             }
         }
 
+        func folderName() -> String {
+            albumName()
+                .replacingOccurrences(of: "/", with: "-")
+                .replacingOccurrences(of: ":", with: "-")
+                .trimmingCharacters(in: .whitespacesAndNewlines.union(CharacterSet(charactersIn: ".")))
+        }
+
         static func < (lhs: Category, rhs: Category) -> Bool {
             return lhs.displayName()?.description ?? "" < rhs.displayName()?.description ?? ""
         }

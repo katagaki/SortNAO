@@ -43,6 +43,9 @@ struct OrganizerView: View {
     @State var isRenaming: Bool = false
     @State var isRenameComplete: Bool = false
     @State var isOrganizeComplete: Bool = false
+    @State var isConfirmingFolderOrganize: Bool = false
+    @State var isOrganizingFolders: Bool = false
+    @State var isFolderOrganizeComplete: Bool = false
 
     @State var progressCompleted: Int = 0
     @State var progressTotal: Int = 0
@@ -56,7 +59,7 @@ struct OrganizerView: View {
     @Namespace var namespace
 
     var isRegularLayout: Bool { horizontalSizeClass == .regular }
-    var isBusy: Bool { isSearching || isLoadingFiles || isRenaming || isOrganizingPhotos }
+    var isBusy: Bool { isSearching || isLoadingFiles || isRenaming || isOrganizingPhotos || isOrganizingFolders }
 
     var body: some View {
         Group {
@@ -107,6 +110,21 @@ struct OrganizerView: View {
         .alert(
             "Alert.OrganizeComplete.\(self.organizeCount)",
             isPresented: $isOrganizeComplete
+        ) {
+            Button("Shared.OK", role: .cancel, action: {})
+        }
+        .confirmationDialog(
+            "Alert.ConfirmFolderOrganize",
+            isPresented: $isConfirmingFolderOrganize,
+            titleVisibility: .visible
+        ) {
+            Button("Shared.MoveIntoFolders", action: { startFolderOrganize(copying: false) })
+            Button("Shared.CopyIntoFolders", action: { startFolderOrganize(copying: true) })
+            Button("Shared.Cancel", role: .cancel, action: {})
+        }
+        .alert(
+            "Alert.FolderOrganizeComplete.\(self.organizeCount)",
+            isPresented: $isFolderOrganizeComplete
         ) {
             Button("Shared.OK", role: .cancel, action: {})
         }
@@ -261,6 +279,29 @@ struct OrganizerView: View {
                 } completion: {
                     UIApplication.shared.isIdleTimerDisabled = false
                     self.isOrganizeComplete = true
+                }
+            }
+        }
+    }
+
+    func startFolderOrganize(copying: Bool) {
+        UIApplication.shared.isIdleTimerDisabled = true
+        self.organizeCount = 0
+        withAnimation {
+            isOrganizingFolders = true
+        } completion: {
+            Task {
+                for await (url, newURL) in nao.organizeIntoFolders(copying: copying) {
+                    if !copying, selectedImage == url {
+                        selectedImage = newURL
+                    }
+                    self.organizeCount += 1
+                }
+                withAnimation {
+                    isOrganizingFolders = false
+                } completion: {
+                    UIApplication.shared.isIdleTimerDisabled = false
+                    self.isFolderOrganizeComplete = true
                 }
             }
         }

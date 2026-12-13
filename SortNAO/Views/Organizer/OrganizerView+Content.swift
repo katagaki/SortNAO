@@ -160,6 +160,12 @@ extension OrganizerView {
                                     accentColor: .confirm,
                                     action: confirmRename)
                         .accessibilityLabel(Text("Shared.Images.Organize"))
+                    if nao.hasFolderImports {
+                        ToroThumbButton(imageName: "folder.fill",
+                                        accentColor: .confirm,
+                                        action: { isConfirmingFolderOrganize = true })
+                            .accessibilityLabel(Text("Shared.SortIntoFolders"))
+                    }
                 }
             }
             if !nao.queue.isEmpty || !nao.categorized.isEmpty {
