@@ -63,15 +63,15 @@ struct ToroSection<Content: View, HeaderContent: View>: View {
                     }
                 }
                 .font(.subheadline.weight(.semibold))
-                .lineLimit(2)
+                .lineLimit(1)
                 Spacer(minLength: 8.0)
                 header
                     .font(.subheadline)
                     .buttonStyle(.plain)
             }
+            .frame(maxWidth: .infinity, minHeight: 24.0, alignment: .leading)
             .padding(.horizontal, 16.0)
             .padding(.vertical, 12.0)
-            .frame(maxWidth: .infinity, alignment: .leading)
             VStack(alignment: .leading, spacing: 10.0) {
                 content
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -89,10 +89,6 @@ struct ToroSection<Content: View, HeaderContent: View>: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(.regularMaterial)
         .clipShape(.rect(cornerRadius: 22.0, style: .continuous))
-        .overlay {
-            RoundedRectangle(cornerRadius: 22.0, style: .continuous)
-                .strokeBorder(.white.opacity(0.18), lineWidth: 0.5)
-        }
         .compositingGroup()
         .shadow(color: .black.opacity(0.08), radius: 12.0, y: 6.0)
     }
