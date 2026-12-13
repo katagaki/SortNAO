@@ -61,7 +61,7 @@ extension OrganizerView {
             ToroSection(titleAttributed: category.displayName(),
                         contentInsets: .init()) {
                 ToroGrid(.constant(nao.urls(in: category)), selection: gridSelection,
-                         previewAction: selectImage, namespace: namespace)
+                         previewAction: selectImage, namespace: namespace, category: category)
             } header: {
                 SourceIcon(source: category.source)
             }

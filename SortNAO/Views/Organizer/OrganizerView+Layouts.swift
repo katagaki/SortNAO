@@ -80,6 +80,13 @@ extension OrganizerView {
                         }
                         .badge(nao.urls(in: category).count)
                         .tag(OrganizerCollection.category(category))
+                        .dropDestination(for: String.self) { items, _ in
+                            let urls = items.compactMap(URL.init(string:))
+                            for url in urls {
+                                nao.move(url, to: category)
+                            }
+                            return !urls.isEmpty
+                        }
                     }
                 }
             }
