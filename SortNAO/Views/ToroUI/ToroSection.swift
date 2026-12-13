@@ -52,7 +52,7 @@ struct ToroSection<Content: View, HeaderContent: View>: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0.0) {
-            HStack {
+            HStack(spacing: 10.0) {
                 Group {
                     if let title {
                         Text(title)
@@ -62,39 +62,38 @@ struct ToroSection<Content: View, HeaderContent: View>: View {
                         Text("Shared.NoTitle")
                     }
                 }
-                .font(.subheadline)
-                .bold()
+                .font(.subheadline.weight(.semibold))
+                .lineLimit(2)
                 Spacer(minLength: 8.0)
                 header
                     .font(.subheadline)
                     .buttonStyle(.plain)
             }
             .padding(.horizontal, 16.0)
-            .padding(.vertical, 8.0)
+            .padding(.vertical, 12.0)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(.regularMaterial)
             VStack(alignment: .leading, spacing: 10.0) {
                 content
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
             .padding(contentInsets)
-            .background(.ultraThinMaterial.opacity(0.5))
             if let footer {
-                HStack {
-                    Text(footer)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                        .padding(.horizontal, 16.0)
-                        .padding(.vertical, 8.0)
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .background(.regularMaterial)
+                Text(footer)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .padding(.horizontal, 16.0)
+                    .padding(.vertical, 10.0)
+                    .frame(maxWidth: .infinity, alignment: .leading)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.backgroundGradientTop.opacity(0.3))
-        .clipShape(.rect(cornerRadius: 10.0))
+        .background(.regularMaterial)
+        .clipShape(.rect(cornerRadius: 22.0, style: .continuous))
+        .overlay {
+            RoundedRectangle(cornerRadius: 22.0, style: .continuous)
+                .strokeBorder(.white.opacity(0.18), lineWidth: 0.5)
+        }
         .compositingGroup()
-        .shadow(color: .black.opacity(0.15), radius: 8.0, y: 5.0)
+        .shadow(color: .black.opacity(0.08), radius: 12.0, y: 6.0)
     }
 }

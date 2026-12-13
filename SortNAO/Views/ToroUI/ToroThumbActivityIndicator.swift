@@ -8,13 +8,12 @@
 import SwiftUI
 
 struct ToroThumbActivityIndicator: View {
+    @ScaledMetric(relativeTo: .title2) var diameter: CGFloat = 60.0
+
     var body: some View {
-        ZStack(alignment: .center) {
-            Circle()
-                .fill(.activityIndicatorBackground)
-                .frame(width: 72.0, height: 72.0)
-            ProgressView()
-                .frame(width: 32.0, height: 32.0)
-        }
+        ProgressView()
+            .controlSize(.large)
+            .frame(width: diameter, height: diameter)
+            .toroGlass(in: .circle)
     }
 }
