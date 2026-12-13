@@ -1530,6 +1530,38 @@
         }
       }
     },
+    "Detail.NoSelection.Description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select an image to see where it came from."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "画像を選択すると、ソースが表示されます。"
+          }
+        }
+      }
+    },
+    "Detail.NoSelection.Title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Image Selected"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "画像が選択されていません"
+          }
+        }
+      }
+    },
     "Detail.OtherResults" : {
       "localizations" : {
         "en" : {
@@ -1546,18 +1578,18 @@
         }
       }
     },
-    "Detail.Title" : {
+    "Detail.Queued.Description" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Title"
+            "value" : "Search your images to find the source of this one."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "タイトル"
+            "value" : "類似検索を開始すると、この画像のソースが表示されます。"
           }
         }
       }
@@ -1578,18 +1610,98 @@
         }
       }
     },
-    "Detail.Queued.Description" : {
+    "Detail.Title" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Search your images to find the source of this one."
+            "value" : "Title"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "類似検索を開始すると、この画像のソースが表示されます。"
+            "value" : "タイトル"
+          }
+        }
+      }
+    },
+    "Shared.Details" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Details"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "詳細"
+          }
+        }
+      }
+    },
+    "Shared.ViewFullImage" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "View Full Image"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "画像を拡大表示"
+          }
+        }
+      }
+    },
+    "Sidebar.AllImages" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All Images"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "すべての画像"
+          }
+        }
+      }
+    },
+    "Sidebar.Categories" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Categories"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カテゴリー"
+          }
+        }
+      }
+    },
+    "Sidebar.Library" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Library"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ライブラリ"
           }
         }
       }
