@@ -13,7 +13,13 @@ struct ToroThumbButton: View {
     var label: LocalizedStringKey?
     var action: (() -> Void)
 
+    @Environment(\.horizontalSizeClass) var horizontalSizeClass
+    @Environment(\.verticalSizeClass) var verticalSizeClass
     @ScaledMetric(relativeTo: .title2) var diameter: CGFloat = 60.0
+
+    var showsLabel: Bool {
+        horizontalSizeClass == .regular && verticalSizeClass != .compact
+    }
 
     var body: some View {
         Button(action: action) {
@@ -24,7 +30,7 @@ struct ToroThumbButton: View {
                     .foregroundStyle(.white)
                     .frame(width: diameter, height: diameter)
                     .toroGlass(in: .circle, tint: accentColor ?? .accent, interactive: true)
-                if let label {
+                if showsLabel, let label {
                     Text(label)
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(.primary)
