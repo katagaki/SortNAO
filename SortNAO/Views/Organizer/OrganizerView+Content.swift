@@ -34,15 +34,6 @@ extension OrganizerView {
             }
             organizerSections(for: collection)
         }
-        #if !targetEnvironment(macCatalyst)
-        .background(
-            .linearGradient(
-                colors: [.backgroundGradientTop, .backgroundGradientBottom],
-                startPoint: .top,
-                endPoint: .bottom
-            )
-        )
-        #endif
     }
 
     @ViewBuilder

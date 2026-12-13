@@ -38,7 +38,7 @@ struct BottomAccessoryBar<Buttons: View>: ViewModifier {
                                 stops: [
                                     .init(color: .clear, location: 0.0),
                                     .init(color: Color(uiColor: .systemBackground).opacity(0.0), location: 0.6),
-                                    .init(color: .backgroundGradientBottom, location: 1.0)
+                                    .init(color: Color(uiColor: .systemBackground), location: 1.0)
                                 ],
                                 startPoint: .top,
                                 endPoint: .bottom)
