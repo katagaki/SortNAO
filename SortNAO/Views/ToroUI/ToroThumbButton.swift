@@ -28,8 +28,9 @@ struct ToroThumbButton: View {
                     Text(label)
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(.primary)
-                        .lineLimit(1)
-                        .fixedSize()
+                        .multilineTextAlignment(.center)
+                        .lineLimit(2)
+                        .minimumScaleFactor(0.75)
                 }
             }
             .contentShape(.rect)

@@ -16,23 +16,24 @@ extension OrganizerView {
         isRegularLayout && isInspectorPresented ? selectedImage : nil
     }
 
+    @ViewBuilder
     func organizerList(for collection: OrganizerCollection) -> some View {
-        ToroList {
-            if collection == .all {
-                if isLibraryEmpty {
-                    if nao.isAPIKeySet {
-                        EmptyLibraryView()
-                            .containerRelativeFrame(.vertical, alignment: .center) { length, _ in length * 0.7 }
-                    } else {
+        if collection == .all && isLibraryEmpty && nao.isAPIKeySet {
+            EmptyLibraryView()
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+        } else {
+            ToroList {
+                if collection == .all {
+                    if isLibraryEmpty {
                         EmptyLibraryView()
                             .padding(.vertical, 24.0)
                     }
+                    if !nao.isAPIKeySet {
+                        apiKeyCard
+                    }
                 }
-                if !nao.isAPIKeySet {
-                    apiKeyCard
-                }
+                organizerSections(for: collection)
             }
-            organizerSections(for: collection)
         }
     }
 
@@ -82,11 +83,8 @@ extension OrganizerView {
 
     func countBadge(_ count: Int) -> some View {
         Text(count, format: .number)
-            .font(.caption.weight(.semibold).monospacedDigit())
+            .font(.subheadline.monospacedDigit())
             .foregroundStyle(.secondary)
-            .padding(.horizontal, 8.0)
-            .padding(.vertical, 2.0)
-            .background(.fill.tertiary, in: .capsule)
     }
 
     var apiKeyCard: some View {
@@ -126,17 +124,18 @@ extension OrganizerView {
         } else {
             if nao.queue.isEmpty {
                 ToroThumbButton(imageName: "folder.badge.plus",
-                                label: isLibraryEmpty ? "Shared.AddFolder" : nil,
+                                label: "Shared.AddFolder",
                                 action: openPicker)
                     .accessibilityLabel(Text("Shared.AddFolder"))
                 ToroThumbButton(imageName: "photo.badge.plus",
-                                label: isLibraryEmpty ? "Shared.AddPhotos" : nil,
+                                label: "Shared.AddPhotos",
                                 action: openPhotosPicker)
                     .accessibilityLabel(Text("Shared.AddPhotos"))
             }
             if nao.isReady {
                 ToroThumbButton(imageName: "sparkle.magnifyingglass",
                                 accentColor: .send,
+                                label: "Shared.Images.Search",
                                 action: startImageSearch)
                     .accessibilityLabel(Text("Shared.Images.Search"))
             }
@@ -144,23 +143,29 @@ extension OrganizerView {
                 if nao.hasPhotosImports {
                     ToroThumbButton(imageName: "photo.stack.fill",
                                     accentColor: .confirm,
+                                    label: "Shared.Images.OrganizePhotos",
                                     action: startPhotosOrganize)
                         .accessibilityLabel(Text("Shared.Images.OrganizePhotos"))
                 } else {
                     ToroThumbButton(imageName: "sparkles.rectangle.stack.fill",
                                     accentColor: .confirm,
+                                    label: "Shared.RenameFiles",
                                     action: confirmRename)
                         .accessibilityLabel(Text("Shared.Images.Organize"))
                     if nao.hasFolderImports {
                         ToroThumbButton(imageName: "folder.fill",
                                         accentColor: .confirm,
+                                        label: "Shared.SortIntoFolders",
                                         action: { isConfirmingFolderOrganize = true })
                             .accessibilityLabel(Text("Shared.SortIntoFolders"))
                     }
                 }
             }
             if !nao.queue.isEmpty || !nao.categorized.isEmpty {
-                ToroThumbButton(imageName: "trash.fill", accentColor: .red, action: removeAllFiles)
+                ToroThumbButton(imageName: "trash.fill",
+                                accentColor: .red,
+                                label: "Shared.Images.RemoveAll",
+                                action: removeAllFiles)
                     .accessibilityLabel(Text("Shared.Images.RemoveAll"))
             }
         }
