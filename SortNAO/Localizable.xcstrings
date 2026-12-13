@@ -198,6 +198,22 @@
         }
       }
     },
+    "Alert.ConfirmFolderOrganize" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sort matched files into folders named after their category? Unmatched files stay where they are."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一致したファイルをカテゴリー名のフォルダーに分けますか？一致しなかったファイルはそのままです。"
+          }
+        }
+      }
+    },
     "Alert.ConfirmOrganize" : {
       "localizations" : {
         "en" : {
@@ -226,6 +242,52 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ファイル名を変更すると、元に戻すことはできません。\n\n以下3つの例のように、ファイル名が変更されます。\n\n%@"
+          }
+        }
+      }
+    },
+    "Alert.FolderOrganizeComplete.%lld" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld file sorted into folders."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld files sorted into folders."
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "No files were sorted."
+                }
+              }
+            }
+          }
+        },
+        "ja" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld個のファイルがフォルダーに分けられました。"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "分けられたファイルはありませんでした。"
+                }
+              }
+            }
           }
         }
       }
@@ -1168,6 +1230,22 @@
         }
       }
     },
+    "Shared.CopyIntoFolders" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy Into Folders"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フォルダーにコピー"
+          }
+        }
+      }
+    },
     "Shared.Done" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1277,6 +1355,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "その他"
+          }
+        }
+      }
+    },
+    "Shared.MoveIntoFolders" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move Into Folders"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フォルダーに移動"
           }
         }
       }

@@ -27,6 +27,8 @@ class SauceNAO {
     @ObservationIgnored internal var photoAssetIdentifiers: Set<String> = []
     @ObservationIgnored internal var urlToAssetIdentifier: [URL: String] = [:]
 
+    internal var urlToRootFolder: [URL: URL] = [:]
+
     public var queue: [URL] = []
     public var failed: [URL] = []
     public var succeeded: [URL: Response.Result] = [:]
@@ -39,6 +41,7 @@ class SauceNAO {
     public var isReady: Bool { !queue.isEmpty && apiKey != nil }
     public var isAPIKeySet: Bool { apiKey != nil }
     public var hasPhotosImports: Bool { !photosImportedURLs.isEmpty }
+    public var hasFolderImports: Bool { !urlToRootFolder.isEmpty }
 
     public init(threshold: Float = 65.0) {
         self.apiKey = try? keychain.get(keychainAPIKeyKey)
