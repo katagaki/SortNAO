@@ -6,7 +6,6 @@
 //
 
 extension SauceNAO {
-    // swiftlint:disable nesting
     struct Response: Codable {
         var header: Header
         var results: [Result]
@@ -128,5 +127,4 @@ extension SauceNAO {
             }
         }
     }
-    // swiftlint:enable nesting
 }

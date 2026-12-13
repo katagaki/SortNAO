@@ -161,7 +161,6 @@
 				E4EA43EA2D8519BD004358B1 /* Sources */,
 				E4EA43EB2D8519BD004358B1 /* Frameworks */,
 				E4EA43EC2D8519BD004358B1 /* Resources */,
-				E4EA44492D85D6C2004358B1 /* ShellScript */,
 				AA00000000000000000000E1 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
@@ -242,27 +241,6 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
-
-/* Begin PBXShellScriptBuildPhase section */
-		E4EA44492D85D6C2004358B1 /* ShellScript */ = {
-			isa = PBXShellScriptBuildPhase;
-			alwaysOutOfDate = 1;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-			);
-			outputFileListPaths = (
-			);
-			outputPaths = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "export PATH=\"$PATH:/opt/homebrew/bin\"\nif which swiftlint > /dev/null; then\n  swiftlint\nelse\n  echo \"warning: SwiftLint not installed, download from https://github.com/realm/SwiftLint\"\nfi\n";
-		};
-/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		AA00000000000000000000F4 /* Sources */ = {

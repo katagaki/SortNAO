@@ -37,7 +37,6 @@ struct AccountView: View {
         func makeCoordinator() -> Coordinator { Coordinator() }
         func updateUIView(_ uiView: WKWebView, context: Context) { }
 
-        // swiftlint:disable nesting
         class Coordinator: NSObject, WKNavigationDelegate {
 
             func webView(_ webView: WKWebView, didStartProvisionalNavigation navigation: WKNavigation!) {
@@ -62,7 +61,6 @@ struct AccountView: View {
                 }
             }
         }
-        // swiftlint:enable nesting
     }
 
 }
