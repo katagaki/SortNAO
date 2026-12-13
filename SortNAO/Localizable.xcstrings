@@ -1197,6 +1197,22 @@
         }
       }
     },
+    "Shared.MoveToCategory" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move to Category"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カテゴリに移動"
+          }
+        }
+      }
+    },
     "Shared.NoTitle" : {
       "localizations" : {
         "en" : {
