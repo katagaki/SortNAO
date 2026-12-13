@@ -116,10 +116,22 @@ extension OrganizerView {
         .frame(maxWidth: .infinity)
     }
 
+    var activityLabel: LocalizedStringKey {
+        if isLoadingFiles {
+            "Progress.LoadingFiles"
+        } else if isSearching {
+            "Progress.Searching"
+        } else {
+            "Progress.Working"
+        }
+    }
+
     @ViewBuilder
     var actionBarButtons: some View {
         if isBusy {
-            ToroThumbActivityIndicator()
+            ToroThumbActivityIndicator(label: activityLabel,
+                                       completed: progressCompleted,
+                                       total: progressTotal)
         } else {
             if nao.queue.isEmpty {
                 ToroThumbButton(imageName: "folder.badge.plus",

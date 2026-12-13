@@ -21,7 +21,11 @@ extension SauceNAO {
     }
 
     @MainActor
-    public func add(folder folderURL: URL, includesSubdirectories: Bool = true) async {
+    public func add(
+        folder folderURL: URL,
+        includesSubdirectories: Bool = true,
+        progress: (@MainActor (Int, Int) -> Void)? = nil
+    ) async {
         if folderURL.startAccessingSecurityScopedResource() {
             let options: FileManager.DirectoryEnumerationOptions = (
                 includesSubdirectories ?
@@ -35,8 +39,11 @@ extension SauceNAO {
             ) else {
                 return
             }
-            for case let fileURL as URL in AnySequence(enumerator) {
+            let fileURLs = AnySequence(enumerator).compactMap { $0 as? URL }.filter { self.supports($0) }
+            progress?(0, fileURLs.count)
+            for (index, fileURL) in fileURLs.enumerated() {
                 await self.add(file: fileURL)
+                progress?(index + 1, fileURLs.count)
             }
         }
     }
