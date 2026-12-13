@@ -44,6 +44,9 @@ struct OrganizerView: View {
     @State var isRenameComplete: Bool = false
     @State var isOrganizeComplete: Bool = false
 
+    @State var progressCompleted: Int = 0
+    @State var progressTotal: Int = 0
+
     @State var renameExamples: String = ""
     @State var renameCount: Int = 0
     @State var organizeCount: Int = 0
@@ -139,10 +142,11 @@ struct OrganizerView: View {
             isLoadingFiles = true
         } completion: {
             Task {
-                await nao.add(pickerResults: results)
+                await nao.add(pickerResults: results, progress: updateProgress)
                 withAnimation {
                     isLoadingFiles = false
                 } completion: {
+                    updateProgress(0, 0)
                     UIApplication.shared.isIdleTimerDisabled = false
                 }
             }
@@ -155,14 +159,22 @@ struct OrganizerView: View {
             isLoadingFiles = true
         } completion: {
             Task {
-                await nao.add(folder: url, includesSubdirectories: organizerLoadsSubfolders)
+                await nao.add(folder: url,
+                              includesSubdirectories: organizerLoadsSubfolders,
+                              progress: updateProgress)
                 withAnimation {
                     isLoadingFiles = false
                 } completion: {
+                    updateProgress(0, 0)
                     UIApplication.shared.isIdleTimerDisabled = false
                 }
             }
         }
+    }
+
+    func updateProgress(_ completed: Int, _ total: Int) {
+        progressCompleted = completed
+        progressTotal = total
     }
 
     func startImageSearch() {
@@ -173,16 +185,19 @@ struct OrganizerView: View {
             (apiSourcePixivEnabled ? .pixiv : nil),
             (apiSourceXEnabled ? .elonX : nil)
         ].compactMap({ $0 })
+        updateProgress(0, nao.queue.count)
         withAnimation {
             isSearching = true
         } completion: {
             Task {
                 for await (imageURL, resultType, result) in nao.searchAll(in: sources, delay: apiDelay) {
                     debugPrint(imageURL, resultType, result.debugDescription)
+                    updateProgress(progressCompleted + 1, progressTotal)
                 }
                 withAnimation {
                     isSearching = false
                 } completion: {
+                    updateProgress(0, 0)
                     UIApplication.shared.isIdleTimerDisabled = false
                 }
             }
