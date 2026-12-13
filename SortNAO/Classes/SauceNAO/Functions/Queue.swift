@@ -43,6 +43,9 @@ extension SauceNAO {
             progress?(0, fileURLs.count)
             for (index, fileURL) in fileURLs.enumerated() {
                 await self.add(file: fileURL)
+                if self.queue.contains(fileURL) {
+                    self.urlToRootFolder[fileURL] = folderURL
+                }
                 progress?(index + 1, fileURLs.count)
             }
         }
@@ -67,6 +70,7 @@ extension SauceNAO {
             self.queue.removeAll(where: { $0 == imageURL })
         }
         self.thumbnails.removeValue(forKey: imageURL)
+        self.urlToRootFolder.removeValue(forKey: imageURL)
     }
 
     public func requeueFailed() {
@@ -89,6 +93,7 @@ extension SauceNAO {
             self.photosImportedURLs.removeAll()
             self.photoAssetIdentifiers.removeAll()
             self.urlToAssetIdentifier.removeAll()
+            self.urlToRootFolder.removeAll()
         }
     }
 }
