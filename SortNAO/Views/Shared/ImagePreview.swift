@@ -8,31 +8,24 @@
 import SwiftUI
 
 struct ImagePreview: View {
-    @State var imageURL: URL
-    @State var image: UIImage?
+    var imageURL: URL
     var namespace: Namespace.ID
+    var retryAction: (() -> Void)?
 
     var body: some View {
-        ZStack(alignment: .center) {
-            Color.clear
-            if let image {
-                Image(uiImage: image)
-                    .resizable()
-                    .aspectRatio(contentMode: .fit)
-            } else {
-                ProgressView()
-                    .progressViewStyle(.circular)
+        ScrollView {
+            VStack(spacing: 20.0) {
+                FullImage(imageURL: imageURL)
+                    .containerRelativeFrame(.vertical) { length, _ in length * 0.62 }
+                    .frame(maxWidth: .infinity)
+                SauceResultsView(imageURL: imageURL, retryAction: retryAction)
+                    .padding(.horizontal, 16.0)
             }
+            .padding(.bottom, 20.0)
         }
-        .onAppear(perform: loadImage)
+        .scrollIndicators(.never)
         .navigationTitle(imageURL.lastPathComponent)
         .navigationBarTitleDisplayMode(.inline)
         .navigationTransition(.zoom(sourceID: imageURL.absoluteString, in: namespace))
-    }
-
-    func loadImage() {
-        guard let data = try? Data(contentsOf: imageURL) else { return }
-        guard let uiImage = UIImage(data: data) else { return }
-        self.image = uiImage
     }
 }
